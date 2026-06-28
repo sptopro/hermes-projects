@@ -1,0 +1,28 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ['127.0.0.1:9090']
+
+  - job_name: node
+    static_configs:
+      - targets: ['127.0.0.1:9100']
+
+  - job_name: mini-pc
+    static_configs:
+      - targets: ['127.0.0.1:19100']
+        labels:
+          host: 'mini-pc'
+
+  - job_name: home-assistant
+    metrics_path: /api/prometheus
+    scrape_interval: 30s
+    static_configs:
+      - targets: ['127.0.0.1:18123']
+        labels:
+          host: 'mini-pc'
+          app: 'home-assistant'
+

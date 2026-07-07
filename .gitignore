@@ -1,0 +1,10 @@
+*.pem
+*.key
+*.p12
+*.pfx
+*.env
+*credentials*
+*password*
+*secret*
+*token*
+.ssh/

@@ -1,0 +1,35 @@
+[Unit]
+Description=Home Assistant Container
+Documentation=https://www.home-assistant.io/installation/linux#install-home-assistant-container
+Requires=docker.service
+After=docker.service network-online.target bluetooth.service dbus.service
+Wants=network-online.target bluetooth.service
+
+[Service]
+Type=simple
+TimeoutStartSec=0
+Restart=always
+RestartSec=10
+
+# Remove stale container from previous runs. Ignore errors if it does not exist.
+ExecStartPre=-/usr/bin/docker rm -f homeassistant
+
+# Keep image reasonably fresh on service start. If network is unavailable, systemd will retry.
+# Use Docker Hub mirror: GHCR sometimes returns transient 502 while reading blobs.
+ExecStartPre=/usr/bin/docker pull docker.io/homeassistant/home-assistant:stable
+
+ExecStart=/usr/bin/docker run \
+  --name homeassistant \
+  --network host \
+  --privileged \
+  -e TZ=Europe/Moscow \
+  -v /opt/homeassistant/config:/config \
+  -v /etc/localtime:/etc/localtime:ro \
+  -v /run/dbus:/run/dbus:ro \
+  docker.io/homeassistant/home-assistant:stable
+
+ExecStop=/usr/bin/docker stop homeassistant
+ExecStopPost=-/usr/bin/docker rm -f homeassistant
+
+[Install]
+WantedBy=multi-user.target

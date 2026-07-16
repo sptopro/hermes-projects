@@ -1,0 +1,24 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "links": [],
+  "panels": [
+    {"datasource": {"type": "prometheus", "uid": "Prometheus"}, "fieldConfig": {"defaults": {"unit": "percent"}, "overrides": []}, "gridPos": {"h": 8, "w": 8, "x": 0, "y": 0}, "id": 1, "options": {"legend": {"displayMode": "list", "placement": "bottom"}, "tooltip": {"mode": "single", "sort": "none"}}, "targets": [{"expr": "100 - (avg by(instance) (rate(node_cpu_seconds_total{job=\"mini-pc\",mode=\"idle\"}[5m])) * 100)", "legendFormat": "CPU", "refId": "A"}], "title": "CPU usage", "type": "timeseries"},
+    {"datasource": {"type": "prometheus", "uid": "Prometheus"}, "fieldConfig": {"defaults": {"unit": "percent"}, "overrides": []}, "gridPos": {"h": 8, "w": 8, "x": 8, "y": 0}, "id": 2, "options": {"legend": {"displayMode": "list", "placement": "bottom"}, "tooltip": {"mode": "single", "sort": "none"}}, "targets": [{"expr": "(1 - (node_memory_MemAvailable_bytes{job=\"mini-pc\"} / node_memory_MemTotal_bytes{job=\"mini-pc\"})) * 100", "legendFormat": "RAM", "refId": "A"}], "title": "Memory usage", "type": "timeseries"},
+    {"datasource": {"type": "prometheus", "uid": "Prometheus"}, "fieldConfig": {"defaults": {"unit": "percent"}, "overrides": []}, "gridPos": {"h": 8, "w": 8, "x": 16, "y": 0}, "id": 3, "options": {"legend": {"displayMode": "list", "placement": "bottom"}, "tooltip": {"mode": "single", "sort": "none"}}, "targets": [{"expr": "100 - ((node_filesystem_avail_bytes{job=\"mini-pc\",mountpoint=\"/\",fstype!~\"tmpfs|overlay\"} * 100) / node_filesystem_size_bytes{job=\"mini-pc\",mountpoint=\"/\",fstype!~\"tmpfs|overlay\"})", "legendFormat": "Disk /", "refId": "A"}], "title": "Root disk usage", "type": "timeseries"},
+    {"datasource": {"type": "prometheus", "uid": "Prometheus"}, "fieldConfig": {"defaults": {"unit": "s"}, "overrides": []}, "gridPos": {"h": 5, "w": 8, "x": 0, "y": 8}, "id": 4, "options": {"colorMode": "value", "graphMode": "area", "justifyMode": "auto", "orientation": "auto", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "auto"}, "targets": [{"expr": "time() - node_boot_time_seconds{job=\"mini-pc\"}", "legendFormat": "uptime", "refId": "A"}], "title": "Uptime", "type": "stat"},
+    {"datasource": {"type": "prometheus", "uid": "Prometheus"}, "fieldConfig": {"defaults": {"unit": "Bps"}, "overrides": []}, "gridPos": {"h": 8, "w": 16, "x": 8, "y": 8}, "id": 5, "options": {"legend": {"displayMode": "list", "placement": "bottom"}, "tooltip": {"mode": "single", "sort": "none"}}, "targets": [{"expr": "rate(node_network_receive_bytes_total{job=\"mini-pc\",device!~\"lo\"}[5m])", "legendFormat": "RX {{device}}", "refId": "A"}, {"expr": "rate(node_network_transmit_bytes_total{job=\"mini-pc\",device!~\"lo\"}[5m])", "legendFormat": "TX {{device}}", "refId": "B"}], "title": "Network throughput", "type": "timeseries"}
+  ],
+  "preload": false,
+  "refresh": "30s",
+  "schemaVersion": 42,
+  "tags": ["mini-pc", "node-exporter"],
+  "templating": {"list": []},
+  "time": {"from": "now-6h", "to": "now"},
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "Mini PC Overview",
+  "uid": "mini-pc-overview"
+}

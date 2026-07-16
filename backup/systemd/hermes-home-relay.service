@@ -1,0 +1,28 @@
+[Unit]
+Description=Hermes Home Proxy Relay
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=hermes-proxy
+Group=hermes-proxy
+RuntimeDirectory=hermes-home-proxy
+RuntimeDirectoryMode=0700
+ExecStart=/opt/hermes-home-proxy/.venv/bin/python -m homeproxy.relay_server --host 0.0.0.0 --port 9443
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/run/hermes-home-proxy /var/log/hermes-home-proxy
+CapabilityBoundingSet=
+LockPersonality=true
+MemoryDenyWriteExecute=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target
